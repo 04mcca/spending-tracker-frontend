@@ -8,3 +8,10 @@ createRoot(document.getElementById('root')).render(
         <App />
     </React.StrictMode>
 )
+
+// Register a simple service worker for PWA installability and offline caching
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => { /* ignore registration errors */ })
+    })
+}
